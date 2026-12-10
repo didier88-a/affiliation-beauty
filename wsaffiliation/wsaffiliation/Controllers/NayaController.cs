@@ -112,6 +112,86 @@ namespace wsaffiliation.Controllers
         }
 
         [HttpGet]
+        [Route("~/api/compare")]
+        public async Task<IActionResult> Compare(string slug)
+        {
+            try
+            {
+                //string json = await _nayaApiService.GetProductComparisonAsync(slug);
+
+                string json = """
+                    {
+                      "product": {
+                        "id": "PROD-12345",
+                        "title": "Shalimar",
+                        "brand": "Guerlain",
+                        "description": "Eau de Parfum - 50 ml",
+                        "image": "https://example.com/images/shalimar.jpg",
+                        "rating": 4.8,
+                        "reviewCount": 2345,
+                        "currency": "EUR",
+                        "offers": [
+                          {
+                            "merchant": "Sephora",
+                            "merchantLogo": "https://example.com/logos/sephora.png",
+                            "price": 89.00,
+                            "originalPrice": 105.00,
+                            "currency": "EUR",
+                            "productUrl": "https://www.sephora.fr/product/shalimar",
+                            "affiliateUrl": "https://affiliate.example.com/sephora-shalimar",
+                            "inStock": true
+                          },
+                          {
+                            "merchant": "LookFantastic",
+                            "merchantLogo": "https://example.com/logos/lookfantastic.png",
+                            "price": 72.00,
+                            "originalPrice": 95.00,
+                            "currency": "EUR",
+                            "productUrl": "https://www.lookfantastic.fr/shalimar",
+                            "affiliateUrl": "https://affiliate.example.com/lookfantastic-shalimar",
+                            "inStock": true
+                          },
+                          {
+                            "merchant": "Amazon",
+                            "merchantLogo": "https://example.com/logos/amazon.png",
+                            "price": 75.00,
+                            "originalPrice": null,
+                            "currency": "EUR",
+                            "productUrl": "https://www.amazon.fr/dp/XXXXXXXX",
+                            "affiliateUrl": "https://www.amazon.fr/dp/XXXXXXXX?tag=naya",
+                            "inStock": true
+                          },
+                          {
+                            "merchant": "Notino",
+                            "merchantLogo": "https://example.com/logos/notino.png",
+                            "price": 78.00,
+                            "originalPrice": 90.00,
+                            "currency": "EUR",
+                            "productUrl": "https://www.notino.fr/shalimar",
+                            "affiliateUrl": "https://affiliate.example.com/notino-shalimar",
+                            "inStock": true
+                          }
+                        ]
+                      }
+                    }
+                    """;
+
+
+                // Retourne directement le JSON reçu de l'API
+                return Content(json, "application/json");
+            }
+            catch (HttpRequestException ex)
+            {
+                return StatusCode(502, new
+                {
+                    error = "Erreur lors de l'appel à NAYA API",
+                    message = ex.Message
+                });
+            }
+        }
+
+
+        [HttpGet]
         [Route("~/api/shopify/proxy/{*path}")]
         //public IActionResult ShopifyProxy(string? path)
         public async Task<IActionResult> ShopifyProxy(string? path)

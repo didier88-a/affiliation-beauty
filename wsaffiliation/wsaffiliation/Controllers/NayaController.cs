@@ -126,7 +126,7 @@ namespace wsaffiliation.Controllers
                         "title": "Shalimar",
                         "brand": "Guerlain",
                         "description": "Eau de Parfum - 50 ml",
-                        "image": "https://example.com/images/shalimar.jpg",
+                        "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/G/GUERLAIN/205750/69194-media_swatch.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit 1x, https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/G/GUERLAIN/205750/69194-media_swatch.jpg",
                         "rating": 4.8,
                         "reviewCount": 2345,
                         "currency": "EUR",
